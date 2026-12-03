@@ -68,6 +68,10 @@ python walkthrough.py
 - [moe.py](moe.py) で `MoEConfig.block_order` → `MoELanguageModel.forward` → `ExpertLayer.forward` の順に読むと、実行の流れを追えます。
 - [walkthrough.py](walkthrough.py) は上の実装をCPUで観察する短いスクリプトです。
 
+## 学習コード
+
+事前学習・継続事前学習・Magpie SFTに使ったコードと、2 GPUでの実行手順は [training/](training/) にあります。
+
 ## 参考文献
 
 - [Reasoning with Latent Thoughts: On the Power of Looped Transformers](https://proceedings.iclr.cc/paper_files/paper/2025/file/2676109d49d1eb26d6bc584a8f556305-Paper-Conference.pdf)

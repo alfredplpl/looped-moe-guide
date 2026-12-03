@@ -68,6 +68,10 @@ The demo initializes a small model with random weights and prints the block exec
 - In [moe.py](moe.py), start with `MoEConfig.block_order`, then read `MoELanguageModel.forward` and `ExpertLayer.forward`.
 - [walkthrough.py](walkthrough.py) uses the same implementation to show what happens during one forward and backward pass.
 
+## Training code
+
+[training/](training/) contains the code used for pretraining, continued pretraining, and Magpie SFT, with commands for a two-GPU run.
+
 ## References
 
 - [Reasoning with Latent Thoughts: On the Power of Looped Transformers](https://proceedings.iclr.cc/paper_files/paper/2025/file/2676109d49d1eb26d6bc584a8f556305-Paper-Conference.pdf)

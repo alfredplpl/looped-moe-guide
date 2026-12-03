@@ -1,0 +1,58 @@
+{
+  "sources": {
+    "ja": {
+      "dataset": "hotchpotch/fineweb-2-edu-japanese",
+      "config": "sample_10BT",
+      "revision": "180ca004c6a89b590daaad86cb062a07a5353c69",
+      "license": "ODC-By 1.0"
+    },
+    "en": {
+      "dataset": "HuggingFaceFW/fineweb-edu",
+      "config": "sample-10BT",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "license": "ODC-By 1.0"
+    },
+    "wiki_ja": {
+      "dataset": "HuggingFaceFW/finewiki",
+      "config": "ja",
+      "revision": "8bd13e72e6a002407649b3e898535f42ceb1aeb9",
+      "license": "CC BY-SA 4.0 / GFDL",
+      "shuffle_seed": 42,
+      "shuffle_buffer_size": 4096
+    },
+    "wiki_en": {
+      "dataset": "HuggingFaceFW/finewiki",
+      "config": "en",
+      "revision": "8bd13e72e6a002407649b3e898535f42ceb1aeb9",
+      "license": "CC BY-SA 4.0 / GFDL",
+      "shuffle_seed": 42,
+      "shuffle_buffer_size": 4096
+    }
+  },
+  "token_dtype": "little-endian uint16",
+  "vocab_size": 16384,
+  "eos_token_id": 0,
+  "validation": "3% hash partition of stripped text before tokenizer training",
+  "train.bin": {
+    "ja": 333333333,
+    "en": 2666666664
+  },
+  "validation.bin": {
+    "ja": 100000,
+    "en": 800000
+  },
+  "source_token_counts": {
+    "train.bin": {
+      "ja": 300000000,
+      "en": 2400000000,
+      "wiki_ja": 33333333,
+      "wiki_en": 266666664
+    },
+    "validation.bin": {
+      "ja": 90000,
+      "en": 720000,
+      "wiki_ja": 10000,
+      "wiki_en": 80000
+    }
+  }
+}
