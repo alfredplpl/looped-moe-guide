@@ -2,6 +2,10 @@
 
 [English version](README.en.md)
 
+<img src="assets/meguru-cpu-icon.png" alt="Meguru CPUのアイコン" width="128" height="128">
+
+**Meguru CPU 1.54B** は、この構成で学習した日本語チャットモデルです。 [CPUチャットデモ](https://huggingface.co/spaces/alfredplpl/meguru-cpu-demo) · [モデルカードとBF16重み](https://huggingface.co/alfredplpl/meguru-cpu-1p54b-magpie)
+
 小さな言語モデルを作る実験で使った構成です。**中央のブロックを繰り返す Looped Transformer** と、**トークンごとに処理先を選ぶ Mixture of Experts（MoE）** を組み合わせています。
 
 ## 1. 同じ4層を2周する
@@ -50,7 +54,7 @@ flowchart LR
 
 同じ寸法で12層すべてに独立した重みを持たせた構成は約2.30Bです。中央を共有した構成では、保存するパラメータが約33%減ります。12層分を通るため、その削減率をそのまま順伝播時間には当てはめられません。
 
-この実験では日英1:8の約30億トークンで事前学習し、その後に日本語のMagpieで回答部分だけを学習しました。事前学習の検証損失は2.690、SFTの検証損失は2.004です。それぞれの評価は別の検証データを使っています。 [Magpie SFT v1.0](https://huggingface.co/datasets/llm-jp/magpie-sft-v1.0)
+公開版は、初回の約30億トークンに続けて70億トークンを学習し、事前学習の合計は約100億トークンです。日本語と英語の比率は1:8です。その後、Magpieの日本語会話131,195件を使い、回答部分だけに損失を適用して16,400ステップのSFTを行いました。最終検証損失は事前学習で2.581、SFTで1.884です。各段階の評価には別々の検証セットを使っています。 [Magpie SFT v1.0](https://huggingface.co/datasets/llm-jp/magpie-sft-v1.0)
 
 ## CPUで試す
 

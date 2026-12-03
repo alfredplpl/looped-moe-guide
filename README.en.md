@@ -2,6 +2,10 @@
 
 [日本語版](README.md)
 
+<img src="assets/meguru-cpu-icon.png" alt="Meguru CPU icon" width="128" height="128">
+
+**Meguru CPU 1.54B** is a Japanese chat model trained with this architecture. [CPU chat demo](https://huggingface.co/spaces/alfredplpl/meguru-cpu-demo) · [Model card and BF16 weights](https://huggingface.co/alfredplpl/meguru-cpu-1p54b-magpie)
+
 This guide walks through the architecture used in a small language model experiment. It combines a **Looped Transformer**, which runs the middle blocks repeatedly, with a **Mixture of Experts (MoE)**, which routes each token to selected feed-forward networks.
 
 ## 1. Run the same four blocks twice
@@ -50,7 +54,7 @@ A softmax over the two selected scores sets the weights in the sum. The hidden s
 
 A 12-block version with the same dimensions and independent weights stores about 2.30B parameters. Sharing the middle blocks reduces that count by about 33%. The looped version still executes twelve block calls per forward pass, so the parameter reduction alone does not predict inference speed.
 
-The model was pretrained on about 3B tokens with a 1:8 Japanese-to-English ratio, then fine-tuned on Japanese Magpie conversations with loss applied to assistant responses. The final validation loss was 2.690 for pretraining and 2.004 for supervised fine-tuning. Each stage used its own validation set. [Magpie SFT v1.0](https://huggingface.co/datasets/llm-jp/magpie-sft-v1.0)
+The released model was pretrained on about 10 billion tokens in two phases, an initial 3 billion followed by another 7 billion. The Japanese-to-English ratio was 1:8. Supervised fine-tuning used 131,195 Japanese Magpie conversations over 16,400 steps, with loss applied only to assistant responses. Final validation loss was 2.581 for pretraining and 1.884 for fine-tuning. Each stage used its own validation set. [Magpie SFT v1.0](https://huggingface.co/datasets/llm-jp/magpie-sft-v1.0)
 
 ## Try it on a CPU
 
