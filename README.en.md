@@ -58,6 +58,10 @@ The released model was pretrained on about 10 billion tokens in two phases, an i
 
 ## Try it on a CPU
 
+The released inference engine loads the weights in BF16 by default. On an Intel Core i5-12400F using four threads and generating 64 tokens, peak process RSS was 3.02 GiB in BF16 and 9.20 GiB in FP32. FP32 was faster on this CPU, and the speed difference depends on the processor. The model can make factual errors or drift off topic. [Inference instructions and benchmark setup](https://huggingface.co/alfredplpl/meguru-cpu-1p54b-magpie#cpuでの推論)
+
+The local walkthrough shows how the blocks operate on a CPU.
+
 ```bash
 python -m pip install -r requirements.txt
 python walkthrough.py

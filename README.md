@@ -58,6 +58,10 @@ flowchart LR
 
 ## CPUで試す
 
+公開モデルの推論エンジンは重みをBF16のまま読み込みます。Intel Core i5-12400Fの4スレッドで64トークンを生成したとき、プロセスのピークRSSはBF16で3.02 GiB、FP32で9.20 GiBでした。同じCPUではFP32のほうが速く、速度はCPUによって変わります。モデルの応答には、事実の取り違えや脱線が生じることがあります。 [推論手順と実測条件](https://huggingface.co/alfredplpl/meguru-cpu-1p54b-magpie#cpuでの推論)
+
+このリポジトリの実行例では、各ブロックの挙動をCPUで観察できます。
+
 ```bash
 python -m pip install -r requirements.txt
 python walkthrough.py
